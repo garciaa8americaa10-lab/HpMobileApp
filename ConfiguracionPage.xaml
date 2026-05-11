@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HpMobileApp.ConfiguracionPage"
+             Title="Configuración"
+             BackgroundColor="#F4F7FB">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="20"
+                             Spacing="18">
+
+            <!-- TÍTULO -->
+            <Label Text="Configuración Experimental"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#0F172A"/>
+
+            <!-- NÚMERO DE LECTURAS -->
+            <Frame BackgroundColor="White"
+                   BorderColor="#E2E8F0"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   Padding="14">
+
+                <VerticalStackLayout Spacing="6">
+
+                    <Label Text="Número de Lecturas"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A"/>
+
+                    <Label Text="Cantidad de muestras adquiridas por ensayo"
+                           FontSize="12"
+                           TextColor="#64748B"/>
+
+                    <Entry x:Name="EntryLecturas"
+                           Keyboard="Numeric"
+                           Text="5"/>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+            <!-- TIEMPO ENTRE LECTURAS -->
+            <Frame BackgroundColor="White"
+                   BorderColor="#E2E8F0"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   Padding="14">
+
+                <VerticalStackLayout Spacing="6">
+
+                    <Label Text="Tiempo entre Lecturas (ms)"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A"/>
+
+                    <Label Text="Intervalo entre cada adquisición"
+                           FontSize="12"
+                           TextColor="#64748B"/>
+
+                    <Entry x:Name="EntryTiempo"
+                           Keyboard="Numeric"
+                           Text="100"/>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+            <!-- TIEMPO LED -->
+            <Frame BackgroundColor="White"
+                   BorderColor="#E2E8F0"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   Padding="14">
+
+                <VerticalStackLayout Spacing="6">
+
+                    <Label Text="Tiempo LED (ms)"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A"/>
+
+                    <Label Text="Duración del encendido infrarrojo"
+                           FontSize="12"
+                           TextColor="#64748B"/>
+
+                    <Entry x:Name="EntryLed"
+                           Keyboard="Numeric"
+                           Text="50"/>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+            <!-- UMBRAL -->
+            <Frame BackgroundColor="White"
+                   BorderColor="#E2E8F0"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   Padding="14">
+
+                <VerticalStackLayout Spacing="6">
+
+                    <Label Text="Umbral Δ%"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A"/>
+
+                    <Label Text="Valor mínimo para clasificación APTO"
+                           FontSize="12"
+                           TextColor="#64748B"/>
+
+                    <Entry x:Name="EntryUmbral"
+                           Keyboard="Numeric"
+                           Text="0.5"/>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+            <!-- BOTÓN -->
+            <Button Text="Guardar Configuración"
+                    Clicked="OnGuardarConfiguracion"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    CornerRadius="14"
+                    HeightRequest="52"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HpMobileApp.RegistroPage"
+             Title="Nuevo Paciente">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Registrar Paciente"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <!-- Nombre -->
+            <Entry x:Name="NombreEntry"
+                   Placeholder="Nombre completo"/>
+
+            <!-- Edad -->
+            <Entry x:Name="EdadEntry"
+                   Placeholder="Edad"
+                   Keyboard="Numeric"/>
+
+            <!-- Género -->
+            <Picker x:Name="GeneroPicker"
+                    Title="Seleccionar género">
+                <Picker.Items>
+                    <x:String>Masculino</x:String>
+                    <x:String>Femenino</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <!-- Botón guardar -->
+            <Button Text="Guardar Paciente"
+                    Clicked="OnGuardar"
+                    BackgroundColor="#4CAF50"
+                    TextColor="White"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

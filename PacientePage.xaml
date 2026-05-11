@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HpMobileApp.PacientePage"
+             Title="Pacientes">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <!-- Título -->
+        <Label Text="Seleccionar Paciente"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"/>
+
+        <!-- Lista de pacientes -->
+        <CollectionView x:Name="ListaPacientes"
+                        SelectionMode="Single"
+                        SelectionChanged="OnPacienteSeleccionado">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="5"
+                           Padding="12"
+                           CornerRadius="10"
+                           BackgroundColor="#F4F7FB"
+                           HasShadow="True"
+                           InputTransparent="True">
+                        <!-- 🔥 SOLUCIÓN -->
+
+                        <Grid ColumnDefinitions="*,Auto">
+
+                            <!-- NOMBRE -->
+                            <Label Grid.Column="0"
+                                   Text="{Binding Nombre}"
+                                   FontAttributes="Bold"
+                                   FontSize="16"/>
+
+                            <!-- ID -->
+                            <Label Grid.Column="1"
+                                   Text="{Binding Id}"
+                                   TextColor="Gray"
+                                   FontSize="14"
+                                   HorizontalTextAlignment="End"/>
+
+                        </Grid>
+
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <!-- Botón nuevo -->
+        <Button Text="➕ Nuevo Paciente"
+                Clicked="OnNuevoPaciente"
+                BackgroundColor="#2196F3"
+                TextColor="White"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>

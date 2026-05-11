@@ -1,15 +1,34 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<Shell
-    x:Class="HpMobileApp.AppShell"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:HpMobileApp"
-    Shell.FlyoutBehavior="Flyout"
-    Title="HpMobileApp">
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:HpMobileApp"
+       x:Class="HpMobileApp.AppShell">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+
+        <!-- 🔹 PACIENTES (PRIMERO) -->
+        <Tab Title="Pacientes">
+            <ShellContent Route="PacientePage"
+                      ContentTemplate="{DataTemplate local:PacientePage}" />
+        </Tab>
+
+        <!-- 🔹 HOME -->
+        <Tab Title="Inicio">
+            <ShellContent Route="HomePage"
+                      ContentTemplate="{DataTemplate local:HomePage}" />
+        </Tab>
+
+        <!-- 🔹 HISTORIAL -->
+        <Tab Title="Historial">
+            <ShellContent Route="HistorialPage"
+                      ContentTemplate="{DataTemplate local:HistorialPage}" />
+        </Tab>
+        <!-- CONFIGURACIÓN -->
+        <Tab Title="Configuración">
+            <ShellContent ContentTemplate="{DataTemplate local:ConfiguracionPage}" />
+        </Tab>
+
+
+    </TabBar>
 
 </Shell>

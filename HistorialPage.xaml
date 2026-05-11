@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HpMobileApp.HistorialPage"
+             Title="Historial"
+             BackgroundColor="#F4F7FB">
+
+    <VerticalStackLayout Padding="20"
+                         Spacing="15">
+
+        <!-- TÍTULO -->
+        <Label Text="Historial del Paciente"
+               FontSize="24"
+               FontAttributes="Bold"
+               TextColor="#0F172A"
+               HorizontalOptions="Center"/>
+
+        <!-- LISTA -->
+        <!-- MENSAJE VACÍO -->
+        <VerticalStackLayout x:Name="EmptyState"
+                     IsVisible="False"
+                     Spacing="10"
+                     Padding="30"
+                     VerticalOptions="CenterAndExpand">
+
+            <Label Text="📄"
+           FontSize="60"
+           HorizontalOptions="Center"/>
+
+            <Label Text="No hay análisis registrados"
+           FontSize="18"
+           FontAttributes="Bold"
+           TextColor="#0F172A"
+           HorizontalOptions="Center"/>
+
+            <Label Text="Los reportes aparecerán aquí cuando se realice un análisis."
+           FontSize="13"
+           TextColor="#64748B"
+           HorizontalTextAlignment="Center"/>
+
+        </VerticalStackLayout>
+
+        <!-- LISTA -->
+        <CollectionView x:Name="ListaHistorial">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Frame Margin="0,0,0,12"
+                           Padding="14"
+                           CornerRadius="16"
+                           BackgroundColor="White"
+                           BorderColor="#E2E8F0"
+                           HasShadow="False">
+
+                        <VerticalStackLayout Spacing="10">
+
+                            <!-- NOMBRE -->
+                            <Label Text="{Binding NombrePaciente}"
+                                   FontAttributes="Bold"
+                                   FontSize="18"
+                                   TextColor="#0F172A"/>
+
+                            <!-- FECHA -->
+                            <Label Text="{Binding Fecha}"
+       FontSize="12"
+       TextColor="#64748B"/>
+
+                            <!-- ESTADO Y TIPO -->
+                            <Grid ColumnDefinitions="Auto,*"
+      ColumnSpacing="10">
+
+                                <!-- ESTADO -->
+                                <Frame BackgroundColor="#DCFCE7"
+           Padding="8,4"
+           CornerRadius="10"
+           HasShadow="False"
+           HorizontalOptions="Start">
+
+                                    <Label Text="{Binding Estado}"
+               FontSize="12"
+               FontAttributes="Bold"
+               TextColor="#15803D"/>
+
+                                </Frame>
+
+                                <!-- TIPO -->
+                                <Label Grid.Column="1"
+           Text="{Binding TipoEnsayo}"
+           FontSize="13"
+           TextColor="#475569"
+           VerticalTextAlignment="Center"/>
+                            </Grid>
+
+                            <!-- DIVISOR -->
+                            <BoxView HeightRequest="1"
+                                     BackgroundColor="#E2E8F0"/>
+
+                            <!-- RESULTADOS -->
+                            <Grid ColumnDefinitions="*,*,*"
+                                  ColumnSpacing="15">
+
+                                <!-- R -->
+                                <VerticalStackLayout Grid.Column="0"
+                                                     Spacing="2">
+
+                                    <Label Text="R"
+                                           FontSize="12"
+                                           TextColor="#64748B"/>
+
+                                    <Label Text="{Binding R}"
+                                           FontAttributes="Bold"
+                                           FontSize="16"
+                                           TextColor="#0F172A"/>
+
+                                </VerticalStackLayout>
+
+                                <!-- DELTA -->
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="2">
+
+                                    <Label Text="Δ%"
+                                           FontSize="12"
+                                           TextColor="#64748B"/>
+
+                                    <Label Text="{Binding Delta}"
+                                           FontAttributes="Bold"
+                                           FontSize="16"
+                                           TextColor="#0F172A"/>
+
+                                </VerticalStackLayout>
+
+                                <!-- SNR -->
+                                <VerticalStackLayout Grid.Column="2"
+                                                     Spacing="2">
+
+                                    <Label Text="SNR"
+                                           FontSize="12"
+                                           TextColor="#64748B"/>
+
+                                    <Label Text="{Binding SNR}"
+                                           FontAttributes="Bold"
+                                           FontSize="16"
+                                           TextColor="#0F172A"/>
+
+                                </VerticalStackLayout>
+
+                            </Grid>
+
+                            <!-- BOTONES -->
+                            <Grid ColumnDefinitions="*,*"
+                                  ColumnSpacing="10"
+                                  Margin="0,10,0,0">
+
+                                <!-- VER -->
+                                <Button Grid.Column="0"
+                                        Text="Ver"
+                                        BackgroundColor="#3B82F6"
+                                        TextColor="White"
+                                        CornerRadius="12"/>
+
+                                <!-- EXPORTAR -->
+                                <Button Grid.Column="1"
+                                        Text="Exportar PDF"
+                                        Clicked="OnExportarPDF"
+                                        BackgroundColor="#8B5CF6"
+                                        TextColor="White"
+                                        CornerRadius="12"/>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Frame>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </VerticalStackLayout>
+
+</ContentPage>
