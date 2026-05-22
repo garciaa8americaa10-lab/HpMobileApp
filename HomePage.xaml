@@ -12,6 +12,22 @@
                    FontAttributes="Bold"
                    HorizontalOptions="Center"/>
 
+            <!-- ESTADO RASPBERRY -->
+            <Frame BackgroundColor="#EEF2FF"
+       BorderColor="#C7D2FE"
+       CornerRadius="12"
+       Padding="10"
+       HasShadow="False">
+
+                <Label x:Name="LabelConexion"
+           Text="Raspberry: Desconectada"
+           TextColor="#1E3A8A"
+           FontAttributes="Bold"
+           HorizontalOptions="Center"/>
+
+            </Frame>
+
+
             <!-- CONTROLES -->
             <Frame CornerRadius="16"
        BackgroundColor="#FFFFFF"
@@ -63,14 +79,7 @@
                     </Grid>
 
 
-                    <!-- PDF -->
-                    <Button Text="Guardar Reporte"
-                Clicked="OnGuardarPDF"
-                BackgroundColor="#3B82F6"
-                TextColor="White"
-                CornerRadius="12"
-                HeightRequest="52"
-                FontAttributes="Bold"/>
+           
 
                 </VerticalStackLayout>
             </Frame>
@@ -208,82 +217,162 @@
 
                 </VerticalStackLayout>
             </Frame>
-
-            <!-- RESULTADOS -->
-            <Frame CornerRadius="12"
+            <!-- RESULTADOS ANALÍTICOS -->
+            <Frame CornerRadius="18"
        BackgroundColor="White"
-       Padding="15">
+       BorderColor="#E2E8F0"
+       HasShadow="False"
+       Padding="18">
 
-                <VerticalStackLayout Spacing="15">
+                <VerticalStackLayout Spacing="18">
 
-                    <!-- Título -->
+                    <!-- TÍTULO -->
                     <Label Text="Resultados Analíticos"
                FontAttributes="Bold"
-               FontSize="16"
+               FontSize="18"
+               TextColor="#0F172A"
                HorizontalOptions="Center"/>
 
-                    <!-- TARJETAS PRINCIPALES -->
-                    <Grid ColumnDefinitions="*,*,*"
+                    <!-- RESULTADO PRINCIPAL -->
+                    <Frame BackgroundColor="#E8F5E9"
+               BorderColor="#BBF7D0"
+               CornerRadius="18"
+               Padding="22"
+               HasShadow="False">
+
+                        <VerticalStackLayout Spacing="4"
+                                 HorizontalOptions="Center">
+
+                            <!-- DELTA -->
+                            <Label x:Name="LabelDelta"
+                       Text="---"
+                       FontSize="40"
+                       FontAttributes="Bold"
+                       TextColor="#15803D"
+                       HorizontalOptions="Center"/>
+
+                            <Label Text="Δ% Variación porcentual"
+                       FontSize="13"
+                       TextColor="#64748B"
+                       HorizontalOptions="Center"/>
+
+                            <!-- RESULTADO -->
+                            <Label x:Name="LabelResultado"
+                       Text="---"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="#15803D"
+                       HorizontalOptions="Center"/>
+
+                        </VerticalStackLayout>
+
+                    </Frame>
+
+                    <!-- MUESTRAS -->
+                    <Grid ColumnDefinitions="*,*"
               ColumnSpacing="12">
 
-                        <!-- R -->
+                        <!-- BASAL -->
                         <Frame Grid.Column="0"
-                   BackgroundColor="#F5F7FA"
-                   CornerRadius="10"
-                   Padding="12">
+                   BackgroundColor="#F8FAFC"
+                   BorderColor="#E2E8F0"
+                   CornerRadius="14"
+                   Padding="16"
+                   HasShadow="False">
 
-                            <VerticalStackLayout HorizontalOptions="Center">
+                            <VerticalStackLayout Spacing="4"
+                                     HorizontalOptions="Center">
 
-                                <Label Text="Razón R"
+                                <Label Text="Muestra Basal"
                            FontSize="12"
-                           TextColor="Gray"/>
+                           TextColor="#64748B"/>
 
-                                <Label x:Name="LabelR"
+                                <Label x:Name="LabelBasal"
                            Text="---"
-                           FontSize="22"
-                           FontAttributes="Bold"/>
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A"/>
 
                             </VerticalStackLayout>
 
                         </Frame>
 
-                        <!-- Δ% -->
+                        <!-- ENRIQUECIDO -->
                         <Frame Grid.Column="1"
-                   BackgroundColor="#F5F7FA"
-                   CornerRadius="10"
-                   Padding="12">
+                   BackgroundColor="#F8FAFC"
+                   BorderColor="#E2E8F0"
+                   CornerRadius="14"
+                   Padding="16"
+                   HasShadow="False">
 
-                            <VerticalStackLayout HorizontalOptions="Center">
+                            <VerticalStackLayout Spacing="4"
+                                     HorizontalOptions="Center">
 
-                                <Label Text="Δ%"
+                                <Label Text="Muestra Enriquecida"
                            FontSize="12"
-                           TextColor="Gray"/>
+                           TextColor="#64748B"/>
 
-                                <Label x:Name="LabelDelta"
+                                <Label x:Name="LabelEnriquecido"
                            Text="---"
-                           FontSize="22"
-                           FontAttributes="Bold"/>
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A"/>
+
+                            </VerticalStackLayout>
+
+                        </Frame>
+
+                    </Grid>
+
+                    <!-- MÉTRICAS SECUNDARIAS -->
+                    <Grid ColumnDefinitions="*,*"
+              ColumnSpacing="12">
+
+                        <!-- R -->
+                        <Frame Grid.Column="0"
+                   BackgroundColor="#F8FAFC"
+                   BorderColor="#E2E8F0"
+                   CornerRadius="14"
+                   Padding="14"
+                   HasShadow="False">
+
+                            <VerticalStackLayout Spacing="3"
+                                     HorizontalOptions="Center">
+
+                                <Label Text="Razón R"
+                           FontSize="12"
+                           TextColor="#64748B"/>
+
+                                <Label x:Name="LabelR"
+                           Text="---"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A"/>
 
                             </VerticalStackLayout>
 
                         </Frame>
 
                         <!-- SNR -->
-                        <Frame Grid.Column="2"
-                   BackgroundColor="#F5F7FA"
-                   CornerRadius="10"
-                   Padding="12">
+                        <Frame Grid.Column="1"
+                   BackgroundColor="#F8FAFC"
+                   BorderColor="#E2E8F0"
+                   CornerRadius="14"
+                   Padding="14"
+                   HasShadow="False">
 
-                            <VerticalStackLayout HorizontalOptions="Center">
+                            <VerticalStackLayout Spacing="3"
+                                     HorizontalOptions="Center">
 
                                 <Label Text="SNR"
                            FontSize="12"
-                           TextColor="Gray"/>
+                           TextColor="#64748B"/>
 
                                 <Label x:Name="LabelSNR"
                            Text="---"
-                           FontSize="22"
-                           FontAttributes="Bold"/>
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A"/>
 
                             </VerticalStackLayout>
 
@@ -291,94 +380,54 @@
 
                     </Grid>
 
-                    <!-- TARJETAS DE MEDICIÓN -->
+                    <!-- INFORMACIÓN TÉCNICA -->
                     <Grid ColumnDefinitions="*,*"
               ColumnSpacing="12">
 
-                        <!-- Basal -->
+                        <!-- FÓRMULA -->
                         <Frame Grid.Column="0"
-                   BackgroundColor="#F5F7FA"
-                   CornerRadius="10"
-                   Padding="12">
+                   BackgroundColor="#F8FAFC"
+                   BorderColor="#E2E8F0"
+                   CornerRadius="14"
+                   Padding="14"
+                   HasShadow="False">
 
-                            <VerticalStackLayout HorizontalOptions="Center">
-
-                                <Label Text="Muestra Basal"
-                           FontSize="12"
-                           TextColor="Gray"/>
-
-                                <Label x:Name="LabelBasal"
-                           Text="---"
-                           FontSize="18"
-                           FontAttributes="Bold"/>
-
-                            </VerticalStackLayout>
-
-                        </Frame>
-
-                        <!-- Enriquecido -->
-                        <Frame Grid.Column="1"
-                   BackgroundColor="#F5F7FA"
-                   CornerRadius="10"
-                   Padding="12">
-
-                            <VerticalStackLayout HorizontalOptions="Center">
-
-                                <Label Text="Muestra Enriquecida"
-                           FontSize="12"
-                           TextColor="Gray"/>
-
-                                <Label x:Name="LabelEnriquecido"
-                           Text="---"
-                           FontSize="18"
-                           FontAttributes="Bold"/>
-
-                            </VerticalStackLayout>
-
-                        </Frame>
-
-                    </Grid>
-
-                    <!-- TARJETAS DE ANÁLISIS -->
-                    <Grid ColumnDefinitions="*,*"
-              ColumnSpacing="12">
-
-                        <!-- Fórmula Δ -->
-                        <Frame Grid.Column="0"
-                   BackgroundColor="#F5F7FA"
-                   CornerRadius="10"
-                   Padding="12">
-
-                            <VerticalStackLayout>
+                            <VerticalStackLayout Spacing="3">
 
                                 <Label Text="Cálculo Δ%"
                            FontSize="12"
-                           TextColor="Gray"/>
+                           TextColor="#64748B"/>
 
                                 <Label Text="(Enriq - Basal) / Basal"
                            FontSize="13"
-                           FontAttributes="Bold"/>
+                           FontAttributes="Bold"
+                           TextColor="#0F172A"/>
 
                             </VerticalStackLayout>
 
                         </Frame>
 
-                        <!-- Umbral -->
+                        <!-- UMBRAL -->
                         <Frame Grid.Column="1"
-                   BackgroundColor="#F5F7FA"
-                   CornerRadius="10"
-                   Padding="12">
+                   BackgroundColor="#F8FAFC"
+                   BorderColor="#E2E8F0"
+                   CornerRadius="14"
+                   Padding="14"
+                   HasShadow="False">
 
-                            <VerticalStackLayout HorizontalOptions="Center">
+                            <VerticalStackLayout Spacing="3"
+                                     HorizontalOptions="Center">
 
                                 <Label Text="Umbral"
                            FontSize="12"
-                           TextColor="Gray"/>
+                           TextColor="#64748B"/>
 
                                 <Label x:Name="LabelUmbral"
                            Text="---"
                            FontSize="18"
-                           FontAttributes="Bold"/>
+                           FontAttributes="Bold"
+                           TextColor="#0F172A"/>
+
 
                             </VerticalStackLayout>
 
@@ -386,26 +435,15 @@
 
                     </Grid>
 
-                    <!-- RESULTADO FINAL -->
-                    <Frame BackgroundColor="#E8F5E9"
-               CornerRadius="12"
-               Padding="15">
-
-                        <VerticalStackLayout HorizontalOptions="Center">
-
-                            <Label Text="Resultado"
-                       FontSize="12"
-                       TextColor="Gray"/>
-
-                            <Label x:Name="LabelResultado"
-                       Text="---"
-                       FontSize="24"
-                       FontAttributes="Bold"
-                       TextColor="#2E7D32"/>
-
-                        </VerticalStackLayout>
-
-                    </Frame>
+                    <!-- BOTÓN GUARDAR -->
+                    <Button Text="Guardar Analisís"
+                    Clicked="OnGuardarPDF"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="14"
+                    HeightRequest="52"
+                    Margin="0,8,0,0"/>
 
                 </VerticalStackLayout>
 

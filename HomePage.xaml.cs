@@ -15,6 +15,7 @@ namespace HpMobileApp
         List<float> enriquecidoDatos = new List<float>();
         float promedioBasal = 0;
         float promedioEnriquecido = 0;
+        RaspberryService raspberry = new RaspberryService();
 
         // CORREGIDO A
         public HomePage()
@@ -32,22 +33,54 @@ namespace HpMobileApp
             };
         }
 
-        protected override void OnAppearing()
+        protected override async void OnAppearing()
         {
             base.OnAppearing();
 
+            // ESTADO RASPBERRY
+            var estado =
+                await raspberry
+                .ObtenerEstado();
+
+            if (estado == "Sin conexión")
+            {
+                LabelConexion.Text =
+                    "🔴 Raspberry desconectada";
+            }
+            else
+            {
+                LabelConexion.Text =
+                    "🟢 Raspberry conectada";
+            }
+
             MainThread.BeginInvokeOnMainThread(() =>
             {
-                // 🔥 SI NO HAY PACIENTE
+                // LIMPIAR VARIABLES SIEMPRE
+                promedioBasal = 0;
+
+                promedioEnriquecido = 0;
+
+                basalDatos.Clear();
+
+                enriquecidoDatos.Clear();
+
+                DibujarGrafica();
+
+                // SIN PACIENTE
                 if (App.PacienteActual == null)
                 {
                     LabelNombre.Text = "---";
+
                     LabelPacienteID.Text = "---";
+
                     LabelEdad.Text = "---";
+
                     LabelGenero.Text = "---";
 
                     LabelR.Text = "---";
+
                     LabelDelta.Text = "---";
+
                     LabelSNR.Text = "---";
 
                     LabelBasal.Text = "---";
@@ -58,40 +91,50 @@ namespace HpMobileApp
 
                     LabelUmbral.Text = "---";
 
-                    LabelEstado.Text = "Sin paciente";
-
-                    basalDatos.Clear();
-                    enriquecidoDatos.Clear();
-
-                    DibujarGrafica();
+                    LabelEstado.Text =
+                        "Sin paciente";
 
                     return;
                 }
 
-                // 🔥 SI HAY PACIENTE
-                LabelNombre.Text = App.PacienteActual.Nombre;
+                // DATOS PACIENTE
+                LabelNombre.Text =
+                    App.PacienteActual
+                    .Nombre;
 
-                LabelPacienteID.Text = App.PacienteActual.Id;
+                LabelPacienteID.Text =
+                    App.PacienteActual
+                    .Id;
 
-                LabelEdad.Text = App.PacienteActual.Edad + " años";
+                LabelEdad.Text =
+                    App.PacienteActual
+                    .Edad
+                    + " años";
 
-                LabelGenero.Text = App.PacienteActual.Genero;
+                LabelGenero.Text =
+                    App.PacienteActual
+                    .Genero;
 
-                // 🔥 LIMPIAR RESULTADOS
+                // LIMPIAR RESULTADOS
                 LabelR.Text = "---";
 
                 LabelDelta.Text = "---";
 
                 LabelSNR.Text = "---";
 
-                LabelEstado.Text = "Pendiente";
+                LabelBasal.Text = "---";
 
-                basalDatos.Clear();
-                enriquecidoDatos.Clear();
+                LabelEnriquecido.Text = "---";
 
-                DibujarGrafica();
+                LabelResultado.Text = "---";
+
+                LabelUmbral.Text = "---";
+
+                LabelEstado.Text =
+                    "Pendiente";
             });
         }
+
 
         void ActualizarEstado(string mensaje) { }
 
@@ -100,81 +143,179 @@ namespace HpMobileApp
             await DisplayAlert("Calibración", "Proceso iniciado", "OK");
         }
 
-        private void OnBasal(object sender, EventArgs e)
+
+
+        private async void OnBasal(
+      object sender,
+      EventArgs e)
         {
+            if (App.PacienteActual == null)
+            {
+                await DisplayAlert(
+                    "Paciente requerido",
+                    "Seleccione un paciente antes de iniciar el análisis",
+                    "OK");
+
+                return;
+            }
+
+            // OBTENER CONFIGURACION SQLITE
+            var config =
+                await App.Database.ObtenerConfiguracion();
+
+            if (config == null)
+            {
+                config = new Configuracion();
+            }
+
             basalDatos.Clear();
 
             Random random = new Random();
 
-            for (int i = 0; i < App.ConfiguracionActual.NumeroLecturas; i++)
+            for (
+                int i = 0;
+                i < config.NumeroLecturas; i++)
             {
                 float valor =
-                    1.40f + (float)(random.NextDouble() * 0.05);
+                    1.40f +
+                    (float)(
+                    random.NextDouble()
+                    * 0.05);
 
-                basalDatos.Add(valor);
+                basalDatos.Add( valor);
             }
 
             DibujarGrafica();
 
-            promedioBasal =   AnalisisService.CalcularPromedio(basalDatos);
-
-            float snr = AnalisisService.CalcularSNR(basalDatos);
-
-            LabelSNR.Text = snr.ToString("F2");
-            LabelBasal.Text =  promedioBasal.ToString("F4") + " V";
-        }
-
-        private void OnEnriquecido(object sender, EventArgs e)
-        {
-            enriquecidoDatos.Clear();
-
-            Random random = new Random();
-
-            for (int i = 0; i < App.ConfiguracionActual.NumeroLecturas; i++)
-            {
-                float valor =
-                    1.80f + (float)(random.NextDouble() * 0.30);
-
-                enriquecidoDatos.Add(valor);
-            }
-
-            DibujarGrafica();
-
-            promedioEnriquecido =
-                AnalisisService.CalcularPromedio(enriquecidoDatos);
-
-            float r =
-                AnalisisService.CalcularR(
-                    promedioBasal,
-                    promedioEnriquecido);
-
-            float delta =
-                AnalisisService.CalcularDelta(
-                    promedioBasal,
-                    promedioEnriquecido);
-
-            
-            string estado =
-                AnalisisService.EvaluarAptitud(delta);
+            promedioBasal =
+                AnalisisService
+                .CalcularPromedio(
+                basalDatos);
 
             float snr =
-                AnalisisService.CalcularSNR(enriquecidoDatos);
+                AnalisisService
+                .CalcularSNR(
+                basalDatos);
 
-            LabelR.Text = r.ToString("F2");
+            LabelSNR.Text =
+                snr.ToString(
+                "F2");
+
+            LabelBasal.Text =
+                promedioBasal
+                .ToString(
+                "F4")
+                + " V";
+        }
+
+        private async void OnEnriquecido(
+     object sender,
+     EventArgs e)
+        {
+            if (App.PacienteActual == null)
+            {
+                await DisplayAlert(
+                    "Paciente requerido",
+                    "Seleccione un paciente antes de iniciar el análisis",
+                    "OK");
+
+                return;
+            }
+
+            // OBTENER CONFIGURACION SQLITE
+            var config =
+                await App.Database
+                .ObtenerConfiguracion();
+
+            if (config == null)
+            {
+                config =
+                    new Configuracion();
+            }
+
+            enriquecidoDatos.Clear();
+
+            Random random =
+                new Random();
+
+            // GENERAR MUESTRAS
+            for (
+                int i = 0;
+                i < config.NumeroLecturas;
+                i++
+                )
+            {
+                float valor =
+                    1.80f +
+                    (float)(
+                    random.NextDouble()
+                    * 0.30);
+
+                enriquecidoDatos.Add(
+                    valor);
+            }
+
+            DibujarGrafica();
+
+            // PROMEDIOS
+            promedioEnriquecido =
+                AnalisisService
+                .CalcularPromedio(
+                enriquecidoDatos);
+
+            // MÉTRICAS
+            float r =
+                AnalisisService
+                .CalcularR(
+                promedioBasal,
+                promedioEnriquecido);
+
+            float delta =
+                AnalisisService
+                .CalcularDelta(
+                promedioBasal,
+                promedioEnriquecido);
+
+            float snr =
+                AnalisisService
+                .CalcularSNR(
+                enriquecidoDatos);
+
+            // EVALUACIÓN
+            string estado =
+                AnalisisService
+                .EvaluarAptitud(
+                    delta,
+                    config.UmbralDelta);
+
+            // INTERFAZ
+            LabelR.Text =
+                r.ToString("F2");
 
             LabelDelta.Text =
-                delta.ToString("F2") + "%";
+                delta.ToString("F2")
+                + "%";
 
             LabelSNR.Text =
                 snr.ToString("F2");
 
-            LabelEnriquecido.Text =  promedioEnriquecido.ToString("F4") + " V";
+            LabelEnriquecido.Text =
+                promedioEnriquecido
+                .ToString("F4")
+                + " V";
 
-            LabelEstado.Text = estado;
+            LabelEstado.Text =
+                estado;
 
-            LabelResultado.Text = estado;
+            LabelResultado.Text =
+                estado;
 
-            LabelUmbral.Text =   "≥ " +    App.ConfiguracionActual.UmbralDelta.ToString("F2") +"%";
+            LabelUmbral.Text =
+                "≥ "
+                + config
+                .UmbralDelta
+                .ToString("F2")
+                + "%";
         }
 
         private async void OnDetener(object sender, EventArgs e)
@@ -182,8 +323,11 @@ namespace HpMobileApp
             await DisplayAlert("Detenido", "Ensayo cancelado", "OK");
         }
 
-        private async void OnGuardarPDF(object sender, EventArgs e)
+        private async void OnGuardarPDF(
+     object sender,
+     EventArgs e)
         {
+            // VALIDAR PACIENTE
             if (App.PacienteActual == null)
             {
                 await DisplayAlert(
@@ -194,69 +338,135 @@ namespace HpMobileApp
                 return;
             }
 
-            // 🔥 Crear historial
-            var registro = new Historial
+            // VALIDAR RESULTADOS
+            if (
+                LabelR.Text == "---"
+                ||
+                LabelDelta.Text == "---"
+                ||
+                LabelBasal.Text == "---"
+                ||
+                LabelEnriquecido.Text == "---"
+               )
             {
-                PacienteId = App.PacienteActual.Id,
+                await DisplayAlert(
+                    "Error",
+                    "No existen resultados para guardar",
+                    "OK");
 
-                NombrePaciente = App.PacienteActual.Nombre,
-
-                Fecha = DateTime.Now.ToString("dd/MM/yyyy HH:mm"),
-
-                TipoEnsayo = "Análisis Completo",
-
-                Estado = LabelEstado.Text,
-
-                R = LabelR.Text,
-
-                Delta = LabelDelta.Text,
-
-                SNR = LabelSNR.Text
-            };
-
-            // 🔥 Guardar historial
-            App.Historiales.Add(registro);
-
-            // 🔥 OPCIONES DESPUÉS DE GUARDAR
-            string opcion = await DisplayActionSheet(
-                "Análisis guardado correctamente",
-                "OK",
-                null,
-                "Nueva prueba",
-                "Otro paciente");
-
-            // 🔥 NUEVA PRUEBA
-            if (opcion == "Nueva prueba")
-            {
-                basalDatos.Clear();
-                enriquecidoDatos.Clear();
-
-                DibujarGrafica();
-
-                LabelR.Text = "---";
-
-                LabelDelta.Text = "---";
-
-                LabelSNR.Text = "---";
-
-                LabelBasal.Text = "---";
-
-                LabelEnriquecido.Text = "---";
-
-                LabelResultado.Text = "---";
-
-                LabelUmbral.Text = "---";
-
-                LabelEstado.Text = "Pendiente";
+                return;
             }
 
-            // 🔥 OTRO PACIENTE
-            else if (opcion == "Otro paciente")
-            {
-                basalDatos.Clear();
-                enriquecidoDatos.Clear();
+            // CONVERSIONES
+            float r = 0;
+            float delta = 0;
+            float snr = 0;
 
-                DibujarGrafica();
+            float.TryParse(
+                LabelR.Text,
+                out r);
+
+            float.TryParse(
+                LabelDelta.Text
+                .Replace("%", ""),
+                out delta);
+
+            float.TryParse(
+                LabelSNR.Text
+                .Replace("---", "0"),
+                out snr);
+
+            // CONFIGURACION
+            var config =
+                await App.Database
+                .ObtenerConfiguracion();
+
+            if (config == null)
+            {
+                config =
+                    new Configuracion();
+            }
+
+            // REGISTRO
+            var registro =
+                new Analisis
+                {
+                    PacienteId =
+                        App.PacienteActual.Id,
+
+                    NombrePaciente =
+                        App.PacienteActual.Nombre,
+
+                    Fecha =
+                        DateTime.Now
+                        .ToString(
+                        "dd/MM/yyyy HH:mm"),
+
+                    TipoEnsayo =
+                        "NDIR",
+
+                    Estado =
+                        LabelEstado.Text,
+
+                    Basal =
+                        promedioBasal,
+
+                    Enriquecido =
+                        promedioEnriquecido,
+
+                    R =
+                        r,
+
+                    Delta =
+                        delta,
+
+                    SNR =
+                        snr,
+
+                    Resultado =
+                        LabelResultado.Text,
+
+                    Umbral =
+                        config
+                        .UmbralDelta,
+
+                    NumeroLecturas =
+                        config
+                        .NumeroLecturas
+                };
+
+            // GUARDAR SQLITE
+            await App.Database
+                .GuardarAnalisis(
+                registro);
+
+           
+
+            // OPCIONES
+            string accion =
+                await DisplayActionSheet(
+                "Reporte guardado correctamente",
+                "Cancelar",
+                null,
+
+                "Nueva prueba",
+
+                "Otro paciente",
+
+                "Historial del paciente");
+
+            // NUEVA PRUEBA
+            if (
+                accion ==
+                "Nueva prueba")
+            {
+                promedioBasal = 0;
+
+                promedioEnriquecido = 0;
+
+                basalDatos.Clear();
+
+                enriquecidoDatos.Clear();
 
                 LabelR.Text = "---";
 
@@ -270,11 +480,33 @@ namespace HpMobileApp
 
                 LabelResultado.Text = "---";
 
-                LabelUmbral.Text = "---";
+                LabelEstado.Text =
+                    "Pendiente";
 
-                LabelEstado.Text = "Pendiente";
+                LabelUmbral.Text =
+                    "---";
 
-                await Shell.Current.GoToAsync("//PacientePage");
+                DibujarGrafica();
+            }
+
+            // OTRO PACIENTE
+            else if (
+                accion ==
+                "Otro paciente")
+            {
+                await Shell.Current
+                    .GoToAsync(
+                    "//PacientePage");
+            }
+
+            // HISTORIAL
+            else if (
+                accion ==
+                "Historial del paciente")
+            {
+                await Shell.Current
+                    .GoToAsync(
+                    "//HistorialPage");
             }
         }
 

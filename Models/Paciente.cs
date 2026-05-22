@@ -1,19 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using SQLite;
 
 namespace HpMobileApp.Models
 {
     public class Paciente
     {
+        [PrimaryKey]
         public string Id { get; set; }
+
         public string Nombre { get; set; }
-        public string Edad { get; set; }
+
+        public int Edad { get; set; }
+
         public string Genero { get; set; }
 
-        // 🔥 historial individual
-        public List<Resultado> Historial { get; set; } = new();
+        public string FechaRegistro { get; set; }
     }
 }

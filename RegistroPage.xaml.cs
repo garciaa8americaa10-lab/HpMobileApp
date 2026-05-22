@@ -10,40 +10,110 @@ namespace HpMobileApp
             InitializeComponent();
         }
 
-        private async void OnGuardar(object sender, EventArgs e)
+        private async void OnGuardar(
+            object sender,
+            EventArgs e)
         {
-            string nombre = NombreEntry.Text;
-            string edad = EdadEntry.Text;
-            string genero = GeneroPicker.SelectedItem?.ToString();
+            // DATOS
+            string nombre =
+                NombreEntry.Text;
 
-            if (string.IsNullOrEmpty(nombre) || string.IsNullOrEmpty(edad) || string.IsNullOrEmpty(genero))
+            string edadTexto =
+                EdadEntry.Text;
+
+            string genero =
+                GeneroPicker
+                .SelectedItem?
+                .ToString();
+
+            // VALIDAR CAMPOS
+            if (
+                string.IsNullOrWhiteSpace(
+                    nombre)
+                ||
+                string.IsNullOrWhiteSpace(
+                    edadTexto)
+                ||
+                string.IsNullOrWhiteSpace(
+                    genero)
+               )
             {
-                await DisplayAlert("Error", "Completa todos los campos", "OK");
+                await DisplayAlert(
+                    "Error",
+                    "Completa todos los campos",
+                    "OK");
+
                 return;
             }
 
-            // 🔥 Generar ID automático
-            string id = (App.Pacientes.Count + 1).ToString("D4");
+            // VALIDAR EDAD
+            bool valida =
+                int.TryParse(
+                    edadTexto,
+                    out int edad);
 
-            // ✅ USAR MODELO GLOBAL
-            var nuevoPaciente = new Paciente
+            if (!valida)
             {
-                Id = id,
-                Nombre = nombre,
-                Edad = edad,
-                Genero = genero
-            };
+                await DisplayAlert(
+                    "Error",
+                    "Edad inválida",
+                    "OK");
 
-            // 🔥 Guardar
-            App.Pacientes.Add(nuevoPaciente);
+                return;
+            }
 
-            // 🔥 Seleccionarlo automáticamente
-            App.PacienteActual = nuevoPaciente;
+            // OBTENER PACIENTES
+            var pacientes =
+                await App.Database
+                .ObtenerPacientes();
 
-            await DisplayAlert("Éxito", "Paciente guardado", "OK");
+            // GENERAR ID
+            string nuevoId =
+                (
+                    pacientes.Count + 1
+                )
+                .ToString("D4");
 
-            // 🔥 REGRESAR A LISTA (no a registro)
-            await Shell.Current.GoToAsync("//PacientePage");
+            // CREAR PACIENTE
+            var nuevoPaciente =
+                new Paciente
+                {
+                    Id =
+                        nuevoId,
+
+                    Nombre =
+                        nombre,
+
+                    Edad =
+                        edad,
+
+                    Genero =
+                        genero,
+
+                    FechaRegistro =
+                        DateTime.Now
+                        .ToString(
+                        "dd/MM/yyyy HH:mm")
+                };
+
+            // GUARDAR SQLITE
+            await App.Database
+                .GuardarPaciente(
+                nuevoPaciente);
+
+            // PACIENTE ACTIVO
+            App.PacienteActual =
+                nuevoPaciente;
+
+            await DisplayAlert(
+                "Paciente",
+                "Paciente guardado correctamente",
+                "OK");
+
+            // REGRESAR
+            await Shell.Current
+                .GoToAsync(
+                "//PacientePage");
         }
     }
 }
