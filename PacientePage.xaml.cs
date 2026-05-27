@@ -2,6 +2,7 @@
 using System.Linq;
 using Microsoft.Maui.Controls;
 using HpMobileApp.Models;
+using HpMobileApp.Services;
 
 namespace HpMobileApp
 {
@@ -33,25 +34,23 @@ namespace HpMobileApp
                 pacientes;
         }
 
-        private async void OnPacienteSeleccionado(
-            object sender,
-            SelectionChangedEventArgs e)
+        private async void OnPacienteTap(
+     object sender,
+     TappedEventArgs e)
         {
+            var frame =
+                sender as Frame;
+
             var paciente =
-                e.CurrentSelection
-                .FirstOrDefault()
+                frame?.
+                BindingContext
                 as Paciente;
 
             if (paciente == null)
                 return;
 
-            // PACIENTE ACTUAL
             App.PacienteActual =
                 paciente;
-
-            // LIMPIAR SELECCIÓN
-            ((CollectionView)sender)
-                .SelectedItem = null;
 
             await Shell.Current
                 .GoToAsync(
@@ -67,5 +66,57 @@ namespace HpMobileApp
                 nameof(
                 RegistroPage));
         }
+
+        private async void OnEliminarPaciente(
+      object sender,
+      EventArgs e)
+        {
+            var swipe =
+                sender as SwipeItem;
+
+            var paciente =
+                swipe?.
+                CommandParameter
+                as Paciente;
+
+            if (paciente == null)
+                return;
+
+            bool confirmar =
+                await DisplayAlert(
+                    "Eliminar paciente",
+
+                    $"¿Está seguro de eliminar a:\n\n{paciente.Nombre}?",
+
+                    "Sí",
+
+                    "No");
+
+            if (!confirmar)
+                return;
+
+            await App.Database
+                .EliminarPaciente(
+                paciente);
+
+            pacientes =
+                await App.Database
+                .ObtenerPacientes();
+
+            ListaPacientes.ItemsSource =
+                null;
+
+            ListaPacientes.ItemsSource =
+                pacientes;
+
+            await DisplayAlert(
+                "Éxito",
+                "Paciente eliminado",
+                "OK");
+        }
+
+
+
+
     }
 }

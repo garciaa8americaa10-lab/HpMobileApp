@@ -12,44 +12,78 @@
                FontAttributes="Bold"
                HorizontalOptions="Center"/>
 
-        <!-- Lista de pacientes -->
-        <CollectionView x:Name="ListaPacientes"
-                        SelectionMode="Single"
-                        SelectionChanged="OnPacienteSeleccionado">
+        <!-- LISTA DE PACIENTES -->
+        <CollectionView
+ 
+            x:Name="ListaPacientes"
+             SelectionMode="None">
 
             <CollectionView.ItemTemplate>
+
                 <DataTemplate>
-                    <Frame Margin="5"
-                           Padding="12"
-                           CornerRadius="10"
-                           BackgroundColor="#F4F7FB"
-                           HasShadow="True"
-                           InputTransparent="True">
-                        <!-- 🔥 SOLUCIÓN -->
 
-                        <Grid ColumnDefinitions="*,Auto">
+                    <SwipeView>
 
-                            <!-- NOMBRE -->
-                            <Label Grid.Column="0"
-                                   Text="{Binding Nombre}"
-                                   FontAttributes="Bold"
-                                   FontSize="16"/>
+                        <!-- DESLIZAR DERECHA -->
+                        <SwipeView.RightItems>
 
-                            <!-- ID -->
-                            <Label Grid.Column="1"
-                                   Text="{Binding Id}"
-                                   TextColor="Gray"
-                                   FontSize="14"
-                                   HorizontalTextAlignment="End"/>
+                            <SwipeItems>
 
-                        </Grid>
+                                <SwipeItem
+                            Text="Eliminar"
+                            BackgroundColor="Red"
+                            Invoked="OnEliminarPaciente"
+                            CommandParameter="{Binding .}" />
 
-                    </Frame>
+                            </SwipeItems>
+
+                        </SwipeView.RightItems>
+
+                        <!-- TARJETA -->
+                        <Frame
+                         Margin="5"
+                         Padding="12"
+                         CornerRadius="10"
+                         BackgroundColor="#F4F7FB"
+                         HasShadow="True">
+
+                            <Frame.GestureRecognizers>
+
+                                 <TapGestureRecognizer
+                               Tapped="OnPacienteTap"
+                                CommandParameter="{Binding .}" />
+
+                            </Frame.GestureRecognizers>
+
+                            <Grid
+                               ColumnDefinitions="*,Auto">
+
+                                <!-- NOMBRE -->
+                                <Label
+                            Grid.Column="0"
+                            Text="{Binding Nombre}"
+                            FontAttributes="Bold"
+                            FontSize="16"/>
+
+                                <!-- ID -->
+                                <Label
+                            Grid.Column="1"
+                            Text="{Binding Id}"
+                            TextColor="Gray"
+                            FontSize="14"
+                            HorizontalTextAlignment="End"/>
+
+                            </Grid>
+
+                        </Frame>
+
+                    </SwipeView>
+
                 </DataTemplate>
+
             </CollectionView.ItemTemplate>
 
         </CollectionView>
-
         <!-- Botón nuevo -->
         <Button Text="➕ Nuevo Paciente"
                 Clicked="OnNuevoPaciente"

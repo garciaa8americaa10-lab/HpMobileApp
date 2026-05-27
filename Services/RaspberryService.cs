@@ -1,26 +1,52 @@
 ﻿using System.Net.Http;
-using System.Text.Json;
 
 namespace HpMobileApp.Services
 {
     public class RaspberryService
     {
-        private readonly HttpClient _http =
-            new HttpClient();
+        private readonly HttpClient _http;
 
-        private string urlBase =
-    "http://192.168.137.71:8000";
+        private readonly string servidor =
+            "http://ras.local:8000";
+
+        public RaspberryService()
+        {
+            _http =
+                new HttpClient();
+
+            // ESPERA MÁXIMO 3 SEGUNDOS
+            _http.Timeout =
+                TimeSpan.FromSeconds(3);
+        }
 
         public async Task<string>
-            ObtenerEstado()
+        ObtenerEstado()
         {
             try
             {
                 var respuesta =
-                    await _http.GetStringAsync(
-                        $"{urlBase}/estado");
+                    await _http
+                    .GetStringAsync(
+                    $"{servidor}/estado");
 
-                return respuesta;
+                respuesta =
+                    respuesta
+                    .Trim()
+                    .ToLower();
+
+                // VALIDAR RESPUESTA REAL
+                if (
+                    respuesta.Contains("ok")
+                    ||
+                    respuesta.Contains("estado")
+                   )
+                {
+                    return
+                        "Conectado";
+                }
+
+                return
+                    "Sin conexión";
             }
             catch
             {

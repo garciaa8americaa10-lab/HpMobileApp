@@ -100,5 +100,7 @@ namespace HpMobileApp.Services
                 pacienteId)
                 .ToListAsync();
         }
+
+     
     }
 }

@@ -42,15 +42,18 @@ namespace HpMobileApp
                 await raspberry
                 .ObtenerEstado();
 
-            if (estado == "Sin conexión")
+            if (
+                estado ==
+                "Conectado"
+               )
             {
                 LabelConexion.Text =
-                    "🔴 Raspberry desconectada";
+                    "🟢 Raspberry conectada";
             }
             else
             {
                 LabelConexion.Text =
-                    "🟢 Raspberry conectada";
+                    "🔴 Raspberry desconectada";
             }
 
             MainThread.BeginInvokeOnMainThread(() =>
@@ -70,25 +73,18 @@ namespace HpMobileApp
                 if (App.PacienteActual == null)
                 {
                     LabelNombre.Text = "---";
-
                     LabelPacienteID.Text = "---";
-
                     LabelEdad.Text = "---";
-
                     LabelGenero.Text = "---";
 
                     LabelR.Text = "---";
-
                     LabelDelta.Text = "---";
-
                     LabelSNR.Text = "---";
 
                     LabelBasal.Text = "---";
-
                     LabelEnriquecido.Text = "---";
 
                     LabelResultado.Text = "---";
-
                     LabelUmbral.Text = "---";
 
                     LabelEstado.Text =
@@ -97,37 +93,27 @@ namespace HpMobileApp
                     return;
                 }
 
-                // DATOS PACIENTE
                 LabelNombre.Text =
-                    App.PacienteActual
-                    .Nombre;
+                    App.PacienteActual.Nombre;
 
                 LabelPacienteID.Text =
-                    App.PacienteActual
-                    .Id;
+                    App.PacienteActual.Id;
 
                 LabelEdad.Text =
-                    App.PacienteActual
-                    .Edad
+                    App.PacienteActual.Edad
                     + " años";
 
                 LabelGenero.Text =
-                    App.PacienteActual
-                    .Genero;
+                    App.PacienteActual.Genero;
 
-                // LIMPIAR RESULTADOS
                 LabelR.Text = "---";
-
                 LabelDelta.Text = "---";
-
                 LabelSNR.Text = "---";
 
                 LabelBasal.Text = "---";
-
                 LabelEnriquecido.Text = "---";
 
                 LabelResultado.Text = "---";
-
                 LabelUmbral.Text = "---";
 
                 LabelEstado.Text =

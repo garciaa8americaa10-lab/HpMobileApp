@@ -67,12 +67,26 @@ namespace HpMobileApp
                 await App.Database
                 .ObtenerPacientes();
 
+            // CALCULAR SIGUIENTE ID
+            int siguienteId = 1;
+
+            if (pacientes.Count > 0)
+            {
+                siguienteId =
+                    pacientes
+                    .Select(
+                    p =>
+                    int.Parse(
+                    p.Id))
+                    .Max()
+                    + 1;
+            }
+
             // GENERAR ID
             string nuevoId =
-                (
-                    pacientes.Count + 1
-                )
-                .ToString("D4");
+                siguienteId
+                .ToString(
+                "D4");
 
             // CREAR PACIENTE
             var nuevoPaciente =
@@ -95,7 +109,6 @@ namespace HpMobileApp
                         .ToString(
                         "dd/MM/yyyy HH:mm")
                 };
-
             // GUARDAR SQLITE
             await App.Database
                 .GuardarPaciente(
