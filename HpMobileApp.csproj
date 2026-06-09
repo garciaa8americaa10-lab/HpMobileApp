@@ -16,7 +16,7 @@
 
 		<Nullable>enable</Nullable>
 
-		<ApplicationTitle>HpMobileApp</ApplicationTitle>
+		<ApplicationTitle>HSPECTRE-001</ApplicationTitle>
 
 		<ApplicationId>
 			com.companyname.hpmobileapp
@@ -32,20 +32,24 @@
 
 	<ItemGroup>
 
+		<!-- ICONO APP -->
 		<MauiIcon
-			Include="Resources\AppIcon\appicon.svg"
-			ForegroundFile="Resources\AppIcon\appiconfg.svg"
-			Color="#512BD4" />
+			Include="Resources\AppIcon\appicon.png"
+			 />
 
+		<!-- SPLASH SCREEN -->
 		<MauiSplashScreen
-			Include="Resources\Splash\splash.svg"
-			Color="#512BD4"
-			BaseSize="128,128" />
+			Include="Resources\Splash\splash.png"
+			Color="#FFFFFF"
+          BaseSize="512,512" />
 
+		<!-- IMÁGENES -->
 		<MauiImage Include="Resources\Images\*" />
 
+		<!-- FUENTES -->
 		<MauiFont Include="Resources\Fonts\*" />
 
+		<!-- ARCHIVOS -->
 		<MauiAsset
 			Include="Resources\Raw\**"
 			LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />

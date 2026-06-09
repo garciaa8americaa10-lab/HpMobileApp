@@ -66,30 +66,7 @@
 
             </Frame>
 
-            <!-- TIEMPO LED -->
-            <Frame BackgroundColor="White"
-                   BorderColor="#E2E8F0"
-                   CornerRadius="16"
-                   HasShadow="False"
-                   Padding="14">
-
-                <VerticalStackLayout Spacing="6">
-
-                    <Label Text="Tiempo LED (ms)"
-                           FontAttributes="Bold"
-                           TextColor="#0F172A"/>
-
-                    <Label Text="Duración del encendido infrarrojo"
-                           FontSize="12"
-                           TextColor="#64748B"/>
-
-                    <Entry x:Name="EntryLed"
-                           Keyboard="Numeric"
-                           Text="50"/>
-
-                </VerticalStackLayout>
-
-            </Frame>
+          
 
             <!-- UMBRAL -->
             <Frame BackgroundColor="White"

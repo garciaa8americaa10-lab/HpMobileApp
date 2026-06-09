@@ -30,6 +30,7 @@ namespace HpMobileApp
             var lista =
                 await App.Database
                 .ObtenerAnalisis();
+           
 
             // FILTRAR PACIENTE
             lista = lista
@@ -52,74 +53,51 @@ namespace HpMobileApp
                 lista.Count > 0;
         }
 
-        // EXPORTAR PDF
         private async void OnExportarPDF(
-       object sender,
-       EventArgs e)
+  object sender,
+  EventArgs e)
         {
-            if (App.PacienteActual == null)
-            {
-                await DisplayAlert(
-                    "Error",
-                    "No hay paciente seleccionado",
-                    "OK");
-
-                return;
-            }
-
-            // OBTENER ANALISIS
-            var lista =
-                await App.Database
-                .ObtenerAnalisisPaciente(
-                App.PacienteActual.Id);
-
-            if (lista.Count == 0)
-            {
-                await DisplayAlert(
-                    "Error",
-                    "No existen análisis",
-                    "OK");
-
-                return;
-            }
-
-            // ULTIMO ANALISIS
-            var ultimo =
-                lista
-                .OrderByDescending(
-                x => x.Fecha)
-                .First();
-
             try
             {
+                var boton =
+                    sender as Button;
+
+                var analisis =
+                    boton?.CommandParameter
+                    as Analisis;
+
+                if (analisis == null)
+                {
+                    await DisplayAlert(
+                        "Error",
+                        "No se encontró el análisis.",
+                        "OK");
+
+                    return;
+                }
+
                 var pdf =
                     new PdfService();
 
                 string ruta =
-                    await pdf
-                    .GenerarReporte(
-                    ultimo);
+                    await pdf.GenerarReporte(
+                        analisis);
 
-                // PREGUNTAR SI ABRIR
                 bool abrir =
                     await DisplayAlert(
                         "PDF generado",
-
                         $"Reporte creado\n\n{ruta}",
-
                         "Ver",
-
                         "Cerrar");
 
                 if (abrir)
                 {
-                    await Launcher
-                        .OpenAsync(
+                    await Launcher.OpenAsync(
                         new OpenFileRequest
                         {
                             File =
                                 new ReadOnlyFile(
-                                ruta)
+                                    ruta)
                         });
                 }
             }

@@ -5,6 +5,7 @@
              Title="Historial"
              BackgroundColor="#F4F7FB">
 
+    <ScrollView>
     <VerticalStackLayout Padding="20"
                          Spacing="15">
 
@@ -63,19 +64,19 @@
 
                             <!-- FECHA -->
                             <Label Text="{Binding Fecha}"
-       FontSize="12"
-       TextColor="#64748B"/>
+                            FontSize="12"
+                            TextColor="#64748B"/>
 
                             <!-- ESTADO Y TIPO -->
                             <Grid ColumnDefinitions="Auto,*"
-      ColumnSpacing="10">
+                              ColumnSpacing="10">
 
                                 <!-- ESTADO -->
                                 <Frame BackgroundColor="#DCFCE7"
-           Padding="8,4"
-           CornerRadius="10"
-           HasShadow="False"
-           HorizontalOptions="Start">
+                                   Padding="8,4"
+                                     CornerRadius="10"
+                                    HasShadow="False"
+                                        HorizontalOptions="Start">
 
                                     <Label Text="{Binding Estado}"
                FontSize="12"
@@ -152,22 +153,17 @@
                                   ColumnSpacing="10"
                                   Margin="0,10,0,0">
 
-                                <!-- VER -->
-                                <Button Grid.Column="0"
-                                        Text="Ver"
-                                        BackgroundColor="#3B82F6"
-                                        TextColor="White"
-                                        CornerRadius="12"/>
-
-                                <!-- EXPORTAR -->
-                                <Button Grid.Column="1"
+                                <!-- EXPORTAR PDF -->
+                          
+                                    <Button Grid.Column="1"
                                         Text="Exportar PDF"
                                         Clicked="OnExportarPDF"
+                                        CommandParameter="{Binding .}"
                                         BackgroundColor="#8B5CF6"
                                         TextColor="White"
                                         CornerRadius="12"/>
 
-                            </Grid>
+                                </Grid>
 
                         </VerticalStackLayout>
 
@@ -179,5 +175,6 @@
         </CollectionView>
 
     </VerticalStackLayout>
+    </ScrollView>
 
 </ContentPage>

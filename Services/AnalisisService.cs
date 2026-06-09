@@ -31,14 +31,10 @@ namespace HpMobileApp.Services
 
         // EVALUAR APTITUD
         public static string EvaluarAptitud(
-            float delta,
-            float umbral)
+     float delta,
+     float umbral)
         {
-            if (
-                Math.Abs(delta)
-                >=
-                umbral
-               )
+            if (delta >= umbral)
             {
                 return "APTO";
             }

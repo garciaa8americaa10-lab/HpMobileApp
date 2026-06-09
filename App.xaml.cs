@@ -15,12 +15,10 @@ namespace HpMobileApp
    
 
         // PACIENTE ACTIVO
-        public static Paciente
-            PacienteActual;
+        public static Paciente   PacienteActual;
 
         // CONFIGURACIÓN EN MEMORIA
-        public static Configuracion?
-        ConfiguracionActual;
+        public static Configuracion?   ConfiguracionActual;
 
         public App()
         {

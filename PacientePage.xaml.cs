@@ -22,9 +22,7 @@ namespace HpMobileApp
             base.OnAppearing();
 
             // LEER SQLITE
-            pacientes =
-                await App.Database
-                .ObtenerPacientes();
+            pacientes =  await App.Database .ObtenerPacientes();
 
             // REFRESCAR
             ListaPacientes.ItemsSource =

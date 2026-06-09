@@ -1,4 +1,5 @@
 ﻿using System.Net.Http;
+using System.Text.Json;
 
 namespace HpMobileApp.Services
 {
@@ -14,44 +15,72 @@ namespace HpMobileApp.Services
             _http =
                 new HttpClient();
 
-            // ESPERA MÁXIMO 3 SEGUNDOS
             _http.Timeout =
-                TimeSpan.FromSeconds(3);
+                TimeSpan
+                .FromSeconds(
+                3);
         }
 
+        // ==========================
+        // ESTADO
+        // ==========================
         public async Task<string>
-        ObtenerEstado()
+ObtenerEstado()
         {
             try
             {
                 var respuesta =
-                    await _http
-                    .GetStringAsync(
-                    $"{servidor}/estado");
+                    await _http.GetStringAsync(
+                        $"{servidor}/estado");
 
-                respuesta =
-                    respuesta
-                    .Trim()
-                    .ToLower();
+                using var json =
+                    JsonDocument.Parse(respuesta);
 
-                // VALIDAR RESPUESTA REAL
-                if (
-                    respuesta.Contains("ok")
-                    ||
-                    respuesta.Contains("estado")
-                   )
-                {
-                    return
-                        "Conectado";
-                }
-
-                return
-                    "Sin conexión";
+                return "🟢 Estado: Conectado";
             }
             catch
             {
-                return
-                    "Sin conexión";
+                return "🔴 Estado: Desconectado";
+            }
+        }
+
+        // ==========================
+        // BASAL
+        // ==========================
+        public async Task<double>
+        ObtenerBasal()
+        {
+            try
+            {
+                var respuesta = await _http.GetStringAsync($"{servidor}/basal");
+
+                using var json =  JsonDocument   .Parse(respuesta);
+
+                return json.RootElement .GetProperty( "valor") .GetDouble();
+            }
+            catch
+            {
+                return 0;
+            }
+        }
+
+        // ==========================
+        // ENRIQUECIDO
+        // ==========================
+        public async Task<double>
+        ObtenerEnriquecido()
+        {
+            try
+            {
+                var respuesta = await _http  .GetStringAsync( $"{servidor}/enriquecido");
+
+                using var json =  JsonDocument .Parse(respuesta);
+
+                return json .RootElement  .GetProperty( "valor")  .GetDouble();
+            }
+            catch
+            {
+                return 0;
             }
         }
     }

@@ -65,7 +65,7 @@ namespace HpMobileApp
             // OBTENER PACIENTES
             var pacientes =
                 await App.Database
-                .ObtenerPacientes();
+             .ObtenerPacientes();
 
             // CALCULAR SIGUIENTE ID
             int siguienteId = 1;
@@ -110,9 +110,7 @@ namespace HpMobileApp
                         "dd/MM/yyyy HH:mm")
                 };
             // GUARDAR SQLITE
-            await App.Database
-                .GuardarPaciente(
-                nuevoPaciente);
+            await App.Database .GuardarPaciente(nuevoPaciente);
 
             // PACIENTE ACTIVO
             App.PacienteActual =

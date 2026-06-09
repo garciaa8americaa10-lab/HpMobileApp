@@ -7,11 +7,23 @@
         <VerticalStackLayout Padding="15" Spacing="15">
 
             <!-- TÍTULO -->
-            <Label Text="Diagnóstico H. pylori"
-                   FontSize="24"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center"/>
+            <VerticalStackLayout
+    Spacing="-2"
+    HorizontalOptions="Center">
 
+                <Label Text="HSPECTRE-001"
+           FontSize="32"
+           FontAttributes="Bold"
+           HorizontalTextAlignment="Center"
+           TextColor="#0F172A"/>
+
+                <Label Text="Sistema de Espectrofotometría NDIR"
+           FontSize="15"
+           FontAttributes="Italic"
+           TextColor="#64748B"
+           HorizontalTextAlignment="Center"/>
+
+            </VerticalStackLayout>
             <!-- ESTADO RASPBERRY -->
             <Frame BackgroundColor="#EEF2FF"
        BorderColor="#C7D2FE"
@@ -232,37 +244,37 @@
                FontSize="18"
                TextColor="#0F172A"
                HorizontalOptions="Center"/>
-
                     <!-- RESULTADO PRINCIPAL -->
-                    <Frame BackgroundColor="#E8F5E9"
-               BorderColor="#BBF7D0"
-               CornerRadius="18"
-               Padding="22"
-               HasShadow="False">
+                    <Frame x:Name="FrameResultado"
+       BackgroundColor="#F8FAFC"
+       BorderColor="#CBD5E1"
+       CornerRadius="18"
+       Padding="22"
+       HasShadow="False">
 
                         <VerticalStackLayout Spacing="4"
-                                 HorizontalOptions="Center">
+                         HorizontalOptions="Center">
 
                             <!-- DELTA -->
                             <Label x:Name="LabelDelta"
-                       Text="---"
-                       FontSize="40"
-                       FontAttributes="Bold"
-                       TextColor="#15803D"
-                       HorizontalOptions="Center"/>
+               Text="---"
+               FontSize="40"
+               FontAttributes="Bold"
+               TextColor="#0F172A"
+               HorizontalOptions="Center"/>
 
                             <Label Text="Δ% Variación porcentual"
-                       FontSize="13"
-                       TextColor="#64748B"
-                       HorizontalOptions="Center"/>
+               FontSize="13"
+               TextColor="#64748B"
+               HorizontalOptions="Center"/>
 
                             <!-- RESULTADO -->
                             <Label x:Name="LabelResultado"
-                       Text="---"
-                       FontSize="28"
-                       FontAttributes="Bold"
-                       TextColor="#15803D"
-                       HorizontalOptions="Center"/>
+               Text="---"
+               FontSize="28"
+               FontAttributes="Bold"
+               TextColor="#0F172A"
+               HorizontalOptions="Center"/>
 
                         </VerticalStackLayout>
 

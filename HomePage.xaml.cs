@@ -16,6 +16,7 @@ namespace HpMobileApp
         float promedioBasal = 0;
         float promedioEnriquecido = 0;
         RaspberryService raspberry = new RaspberryService();
+        private bool monitoreandoConexion;
 
         // CORREGIDO A
         public HomePage()
@@ -32,29 +33,30 @@ namespace HpMobileApp
                 DibujarGrafica();
             };
         }
+        private async Task MonitorearConexion()
+        {
+            while (monitoreandoConexion)
+            {
+                var estado =
+                    await raspberry.ObtenerEstado();
+
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    LabelConexion.Text = estado;
+                });
+
+                await Task.Delay(5000); // cada 5 segundos
+            }
+        }
 
         protected override async void OnAppearing()
         {
             base.OnAppearing();
 
-            // ESTADO RASPBERRY
-            var estado =
-                await raspberry
-                .ObtenerEstado();
+            // INICIAR MONITOR DE CONEXIÓN
+            monitoreandoConexion = true;
 
-            if (
-                estado ==
-                "Conectado"
-               )
-            {
-                LabelConexion.Text =
-                    "🟢 Raspberry conectada";
-            }
-            else
-            {
-                LabelConexion.Text =
-                    "🔴 Raspberry desconectada";
-            }
+            _ = MonitorearConexion();
 
             MainThread.BeginInvokeOnMainThread(() =>
             {
@@ -110,15 +112,20 @@ namespace HpMobileApp
                 LabelDelta.Text = "---";
                 LabelSNR.Text = "---";
 
-                LabelBasal.Text = "---";
-                LabelEnriquecido.Text = "---";
+              
 
                 LabelResultado.Text = "---";
-                LabelUmbral.Text = "---";
 
+                LabelUmbral.Text = "---";
                 LabelEstado.Text =
                     "Pendiente";
             });
+        }
+        protected override void OnDisappearing()
+        {
+            base.OnDisappearing();
+
+            monitoreandoConexion = false;
         }
 
 
@@ -132,8 +139,8 @@ namespace HpMobileApp
 
 
         private async void OnBasal(
-      object sender,
-      EventArgs e)
+  object sender,
+  EventArgs e)
         {
             if (App.PacienteActual == null)
             {
@@ -145,70 +152,7 @@ namespace HpMobileApp
                 return;
             }
 
-            // OBTENER CONFIGURACION SQLITE
-            var config =
-                await App.Database.ObtenerConfiguracion();
-
-            if (config == null)
-            {
-                config = new Configuracion();
-            }
-
-            basalDatos.Clear();
-
-            Random random = new Random();
-
-            for (
-                int i = 0;
-                i < config.NumeroLecturas; i++)
-            {
-                float valor =
-                    1.40f +
-                    (float)(
-                    random.NextDouble()
-                    * 0.05);
-
-                basalDatos.Add( valor);
-            }
-
-            DibujarGrafica();
-
-            promedioBasal =
-                AnalisisService
-                .CalcularPromedio(
-                basalDatos);
-
-            float snr =
-                AnalisisService
-                .CalcularSNR(
-                basalDatos);
-
-            LabelSNR.Text =
-                snr.ToString(
-                "F2");
-
-            LabelBasal.Text =
-                promedioBasal
-                .ToString(
-                "F4")
-                + " V";
-        }
-
-        private async void OnEnriquecido(
-     object sender,
-     EventArgs e)
-        {
-            if (App.PacienteActual == null)
-            {
-                await DisplayAlert(
-                    "Paciente requerido",
-                    "Seleccione un paciente antes de iniciar el análisis",
-                    "OK");
-
-                return;
-            }
-
-            // OBTENER CONFIGURACION SQLITE
+            // CONFIGURACION
             var config =
                 await App.Database
                 .ObtenerConfiguracion();
@@ -219,31 +163,108 @@ namespace HpMobileApp
                     new Configuracion();
             }
 
+            LabelEstado.Text =
+                "Leyendo basal...";
+
+            basalDatos.Clear();
+
+            // LEER RASPBERRY
+            for (
+                int i = 0;
+                i < config.NumeroLecturas;
+                i++)
+            {
+                double valor =
+                    await raspberry
+                    .ObtenerBasal();
+
+                basalDatos.Add(
+                    (float)valor);
+
+                await Task.Delay(
+                    200);
+            }
+
+            DibujarGrafica();
+
+            // PROMEDIO
+            promedioBasal =
+                AnalisisService
+                .CalcularPromedio(
+                basalDatos);
+
+            // SNR
+            float snr =
+                AnalisisService
+                .CalcularSNR(
+                basalDatos);
+
+            LabelSNR.Text =
+                snr.ToString(
+                "F2");
+
+            // MOSTRAR
+            LabelBasal.Text =
+                promedioBasal
+                .ToString(
+                "F4")
+                + " V";
+
+            LabelEstado.Text =
+                "Basal capturado";
+        }
+
+        private async void OnEnriquecido(
+   object sender,
+   EventArgs e)
+        {
+            if (App.PacienteActual == null)
+            {
+                await DisplayAlert(
+                    "Paciente requerido",
+                    "Seleccione un paciente antes de iniciar el análisis",
+                    "OK");
+
+                return;
+            }
+
+            // CONFIGURACION SQLITE
+            var config =
+                await App.Database
+                .ObtenerConfiguracion();
+
+            if (config == null)
+            {
+                config =
+                    new Configuracion();
+            }
+
+            LabelEstado.Text =
+                "Leyendo enriquecido...";
+
             enriquecidoDatos.Clear();
 
-            Random random =
-                new Random();
-
-            // GENERAR MUESTRAS
+            // LEER RASPBERRY
             for (
                 int i = 0;
                 i < config.NumeroLecturas;
                 i++
                 )
             {
-                float valor =
-                    1.80f +
-                    (float)(
-                    random.NextDouble()
-                    * 0.30);
+                double valor =
+                    await raspberry
+                    .ObtenerEnriquecido();
 
                 enriquecidoDatos.Add(
-                    valor);
+                    (float)valor);
+
+                await Task.Delay(
+                    200);
             }
 
             DibujarGrafica();
 
-            // PROMEDIOS
+            // PROMEDIO
             promedioEnriquecido =
                 AnalisisService
                 .CalcularPromedio(
@@ -267,7 +288,7 @@ namespace HpMobileApp
                 .CalcularSNR(
                 enriquecidoDatos);
 
-            // EVALUACIÓN
+            // EVALUAR
             string estado =
                 AnalisisService
                 .EvaluarAptitud(
@@ -276,18 +297,22 @@ namespace HpMobileApp
 
             // INTERFAZ
             LabelR.Text =
-                r.ToString("F2");
+                r.ToString(
+                "F2");
 
             LabelDelta.Text =
-                delta.ToString("F2")
+                delta.ToString(
+                "F2")
                 + "%";
 
             LabelSNR.Text =
-                snr.ToString("F2");
+                snr.ToString(
+                "F2");
 
             LabelEnriquecido.Text =
                 promedioEnriquecido
-                .ToString("F4")
+                .ToString(
+                "F4")
                 + " V";
 
             LabelEstado.Text =
@@ -295,15 +320,25 @@ namespace HpMobileApp
 
             LabelResultado.Text =
                 estado;
+            if (estado == "APTO")
+            {
+                LabelResultado.TextColor =
+                    Colors.Green;
+            }
+            else
+            {
+                LabelResultado.TextColor =
+                    Colors.Red;
+            }
 
             LabelUmbral.Text =
                 "≥ "
                 + config
                 .UmbralDelta
-                .ToString("F2")
+                .ToString(
+                "F2")
                 + "%";
         }
-
         private async void OnDetener(object sender, EventArgs e)
         {
             await DisplayAlert("Detenido", "Ensayo cancelado", "OK");

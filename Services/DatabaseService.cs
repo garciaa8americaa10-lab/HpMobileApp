@@ -27,24 +27,26 @@ namespace HpMobileApp.Services
         public Task<List<Paciente>>
             ObtenerPacientes()
         {
-            return _database
-                .Table<Paciente>()
-                .ToListAsync();
+            return _database  .Table<Paciente>()  .ToListAsync();
         }
 
         public Task<int>
-            GuardarPaciente(
-                Paciente paciente)
+            GuardarPaciente(  Paciente paciente)
         {
-            return _database
-                .InsertAsync(paciente);
+            return _database   .InsertAsync(paciente);
         }
 
-        public Task<int>
-            EliminarPaciente(
-                Paciente paciente)
+        public async Task<int>
+     EliminarPaciente(Paciente paciente)
         {
-            return _database
+            // Eliminar todos los análisis asociados
+            await _database
+                .Table<Analisis>()
+                .DeleteAsync(
+                    x => x.PacienteId == paciente.Id);
+
+            // Eliminar paciente
+            return await _database
                 .DeleteAsync(paciente);
         }
 

@@ -38,9 +38,7 @@ namespace HpMobileApp
                 config.TiempoEntreLecturas
                 .ToString();
 
-            EntryLed.Text =
-                config.TiempoLed
-                .ToString();
+        
 
             EntryUmbral.Text =
                 config.UmbralDelta
@@ -76,17 +74,7 @@ namespace HpMobileApp
                 return;
             }
 
-            if (!int.TryParse(
-                EntryLed.Text,
-                out int led))
-            {
-                await DisplayAlert(
-                    "Error",
-                    "Tiempo LED inválido",
-                    "OK");
-
-                return;
-            }
+          
 
             if (!float.TryParse(
                 EntryUmbral.Text,
@@ -112,8 +100,7 @@ namespace HpMobileApp
                     TiempoEntreLecturas =
                         tiempo,
 
-                    TiempoLed =
-                        led,
+                
 
                     UmbralDelta =
                         umbral
